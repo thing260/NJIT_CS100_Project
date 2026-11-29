@@ -488,7 +488,7 @@ def refreshTaskRendering(tasks,scheduleViewer_Frame):
     Xaxis = 90
     for taskList in tasks:
         for task in taskList:
-            tk.Label(scheduleViewerTasks_Frame,text=task[3],background=task[2],wraplength=107).place(x=Xaxis,y=((task[0] * 3) + 100),width=107,height=((task[1] - task[0]) * 3))
+            tk.Label(scheduleViewerTasks_Frame,text=task[3],background=task[2],wraplength=107,borderwidth=1, relief="solid").place(x=Xaxis,y=((task[0] * 3) + 100),width=107,height=((task[1] - task[0]) * 3))
         Xaxis += 115
     # done
 def calculate_refreshTaskRendering_COMBINED(root,tasks, dynamicTasks, staticTasks, sleepTime,scheduleViewerTasks_canvas):
@@ -529,8 +529,8 @@ entries = [[[],[],[],[],[]],[[],[],[],[],[]]]
 from calculate_function import *
 calculate_refreshTaskRendering_COMBINED(root,tasks, dynamicTasks, staticTasks, sleepTime,scheduleViewerTasks_canvas)
 refreshStaticAndDynamicTaskRendering(dynamicTasks,staticTasks,scheduleMakerTasks_canvas,entries)
-tasks = [[[120, 240, "#ed5949", "stuff asdfghjgdsafgdh"]], [[160, 240, "#ed5349", "stuff2"]], [], [[1380, 1440, "#1E1346", "stuff3"]], [], [], [[700, 800, "#ed1346", "stuff3"]]]
 root.mainloop()
+
 
 
 
