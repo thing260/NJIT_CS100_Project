@@ -1,5 +1,7 @@
 import tkinter as tk
 from tkinter import colorchooser
+
+# These functions are needed here as they are needed earlier
 def stringToDaysOfWeek(str):
     ''' This is for loadFile(), it takes a string ,and turns it to a list of bools'''
     bools = [False, False, False, False, False, False, False]
@@ -218,10 +220,13 @@ scheduleViewer_Frame.place(x=0,y=0,height=height,width=1000)
 
 # button Commands
 def goToScheduleMaker():
+    '''raises the scheduleMaker frame which bascially makes it rendered on TOP of the scheduleViewer'''
     scheduleMaker_Frame.tkraise()
 def goToScheduleViewer():
+    '''raises the scheduleViewer frame which bascially makes it rendered on TOP of the scheduleMaker'''
     scheduleViewer_Frame.tkraise()
 def quitAndSave(dynamicTasks,staticTasks,sleepTime):
+    '''Runs save file, then quits the program'''
     saveFile(dynamicTasks,staticTasks,sleepTime)
     root.quit()
 def saveFile(dynamicTasks, staticTasks, sleepVar):
@@ -252,23 +257,27 @@ def saveFile(dynamicTasks, staticTasks, sleepVar):
     file.close()
     return
 def addNewDynamicTaskToList(dynamicTasks,staticTasks,scheduleMakerTasks_canvas,entries):
+    '''adds a dynamic task, refreshes ui elements so new task is seen'''
     dynamicTasks.append([30,100,0,red,"A Dynamic Task"])
     refreshStaticAndDynamicTaskRendering(dynamicTasks, staticTasks, scheduleMakerTasks_canvas,entries)
 def addNewStaticTaskToList(dynamicTasks,staticTasks,scheduleMakerTasks_canvas,entries):
+    '''adds a static task, refreshes ui elements so new task is seen'''
     staticTasks.append(["10:00AM", "10:00AM", [False,False,False,False,False,False,False],blue,"A Static Task"])
     refreshStaticAndDynamicTaskRendering(dynamicTasks, staticTasks, scheduleMakerTasks_canvas,entries)
 def deleteDynamicTask(index,dynamicTasks,staticTasks,scheduleMakerTasks_canvas,entries):
+    '''This is given as a lambda to a button on the task, the lamdbda saves its index, when the button is press, it deletes the tasks, and also refreshes'''
     del dynamicTasks[index]
     refreshStaticAndDynamicTaskRendering(dynamicTasks,staticTasks,scheduleMakerTasks_canvas,entries)
 def deleteStaticTask(index, dynamicTasks, staticTasks, scheduleMakerTasks_canvas, entries):
+     '''This is given as a lambda to a button on the task, the lamdbda saves its index, when the button is press, it deletes the tasks, and also refreshes'''
     del staticTasks[index]
     refreshStaticAndDynamicTaskRendering(dynamicTasks, staticTasks, scheduleMakerTasks_canvas, entries)
 def refreshStaticAndDynamicTaskRendering(dynamicTasks,staticTasks,scheduleMakerTasks_canvas,entries):
+    '''when a dynamic/static task is deleted or added, this called so everything can be updated'''
     widthOfBox = 900
-    # unlike last time, we do not have to remake the canvas
     # deleting the frame inside
     scheduleMakerTasks_canvas.delete("all")
-    # CALC HEIGHT HERE BASED ON TASKS
+    # CALC HEIGHT HERE BASED ON AMOUNT OF TASKS
     # I want each Dynamic/Static task to be 300 pixels in height, and margins of 50 between each, and the ends
     height = max(700, # if we are below, set the height to this
                     (len(dynamicTasks) + len(staticTasks)) * 300 # height for each task
@@ -290,6 +299,7 @@ def refreshStaticAndDynamicTaskRendering(dynamicTasks,staticTasks,scheduleMakerT
     # now we need to add each list and task, as a button
     currentLocation = 50 # where we place the origin about the Y
     currentStaticTask = 0 # current task, this is for the lambda
+    # we start the declaring the UI elements for each task
     for task in staticTasks:
         #Color for Frame
         frameColor = task[3]
@@ -336,7 +346,7 @@ def refreshStaticAndDynamicTaskRendering(dynamicTasks,staticTasks,scheduleMakerT
         endTime.trace_add("write", lambda *args, v=endTime, i=currentStaticTask: staticTasks[i].__setitem__(1,v.get()))  # Make entry actually modify the value
 
 
-        # Days of Week
+        # Days of Week, this is abit verbose and I recognize that
         tk.Label(TempFrame, background=gray, text="Days of\n Week").place(x=0, y=200, height=100, width=100)
         #check boxes
         #----- Stuff around first checkbox, this works
@@ -389,7 +399,8 @@ def refreshStaticAndDynamicTaskRendering(dynamicTasks,staticTasks,scheduleMakerT
         currentLocation += 350
         currentStaticTask += 1
 
-    currentDynamicTask = 0
+    currentDynamicTask = 0 # for lambda 
+    # we start the declaring the UI elements for each task
     for task in dynamicTasks:
 
         # set frame color
