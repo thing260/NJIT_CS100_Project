@@ -16,17 +16,21 @@ Thanh - Load and Save functions which put data into variables (or overwrote the 
 
 TESTCASES:
 
-schedule_data - regular test
+schedule_data.txt - regular test (regular)
 
-schedule_data2 - testing what would happen when their is two many dynamic tasks
+schedule_data2.txt - testing what would happen when their is two many dynamic tasks (invalid)
 
-schedule_data3 - overlapping static tasks
+schedule_data3.txt- overlapping static tasks (invalid)
 
-schedule_data4 - invalid format causing file to be overwritten (a user can enter this even without touching the file)
+schedule_data4.txt - invalid format causing file to be overwritten (a user can enter this even without touching the file) (invalid_
 
-schedule_data5 - junk data in proper format
+schedule_data5.txt - junk data in proper format (invalid)
 
-schedule_data6 - 500 tiny dynamic tasks
+schedule_data6.txt - 500 tiny dynamic tasks (weird)
+
+schedule_data7.txt - negative data (invalid)
+
+loadFile() reads schedule_data.txt be default, just rename the file names to schedule_data.txt if you want them tested.
 
 
 AI USE STATEMENT:
