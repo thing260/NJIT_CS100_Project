@@ -15,11 +15,17 @@ Adam - Calculate function which validified data and turned it into a list of tas
 Thanh - Load and Save functions which put data into variables (or overwrote the file if it was invalid)
 
 TESTCASES:
+
 schedule_data - regular test
+
 schedule_data2 - testing what would happen when their is two many dynamic tasks
+
 schedule_data3 - overlapping static tasks
+
 schedule_data4 - invalid format causing file to be overwritten (a user can enter this even without touching the file)
+
 schedule_data5 - junk data in proper format
+
 schedule_data6 - 500 tiny dynamic tasks
 
 
