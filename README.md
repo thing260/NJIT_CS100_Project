@@ -1,2 +1,4 @@
 # NJIT_CS100_Project
-NJIT CS100 Project, still to early in development to describe
+A dyanamic schedule maker that automatically puts tasks where they should be without you having to raise a finger
+
+
