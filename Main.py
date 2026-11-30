@@ -458,10 +458,11 @@ def refreshStaticAndDynamicTaskRendering(dynamicTasks,staticTasks,scheduleMakerT
         currentLocation += 350
 def refreshTaskRendering(tasks,scheduleViewer_Frame):
     # destory all labels
-    # I love mystery hardcoded values
     for widget in scheduleViewerTasks_Frame.winfo_children():
         if isinstance(widget, tk.Label):
             widget.destroy()
+     # I love mystery hardcoded values
+     # These values work, and I can't really reuse them, their just constants that exist
     Xaxis = 90
     # placing lines
     for i in range(23):
@@ -472,6 +473,8 @@ def refreshTaskRendering(tasks,scheduleViewer_Frame):
         Xaxis += 115
     tk.Label(scheduleViewerTasks_Frame, background="#000000").place(x=0, y=100, height=2, width=900)
     tk.Label(scheduleViewerTasks_Frame, background="#000000").place(x=0, y=((60 * 24 * 3) + 100), height=2, width=900)
+
+
     
     # times
     for i in range(1,12):
@@ -479,13 +482,18 @@ def refreshTaskRendering(tasks,scheduleViewer_Frame):
     tk.Label(scheduleViewerTasks_Frame, text=f"{12}:PM", font=("Arial", 9), background=liminal).place(x=20, y=(80 + (180 * 12)),height=50,width=65)
     for i in range(1,12):
         tk.Label(scheduleViewerTasks_Frame,text=f"{i}:PM",font=("Arial", 9), background=liminal).place(x=20, y=(80 + (180 * (12 + i))), height=50, width=65)
+
+
     
     # days of the week
     DaysOfWeek = ["Mon","Tue","Wed","Thur","Fri","Sat","Sun"]
     for day in range(7):
         tk.Label(scheduleViewerTasks_Frame,text=DaysOfWeek[day], background=liminal).place(x=90 + (day * 115), y=0, height=100, width=110)
 
+
+    
     # tasks
+    # places tasks based on what was given by calculate function, or the old tasks if they were not modified
     Xaxis = 90
     for taskList in tasks:
         for task in taskList:
@@ -493,42 +501,29 @@ def refreshTaskRendering(tasks,scheduleViewer_Frame):
         Xaxis += 115
     # done
 def calculate_refreshTaskRendering_COMBINED(root,tasks, dynamicTasks, staticTasks, sleepTime,scheduleViewerTasks_canvas):
+    '''This is a combo so that when you press the button it does both of these functions as well as potentially returning a visual error'''
+    # this function returns and error if the tasks do not work out, otherwise it returns none and we move on
     error = calculate(tasks, dynamicTasks, staticTasks, sleepTime)
     if (error != None):
+        # render error temporarily
         errorLabel = tk.Label(text=error,background=purple,wraplength=400)
         errorLabel.place(x=300,y=25,width=400,height=100)
         root.after(3000, errorLabel.destroy)
+        return
 
     refreshTaskRendering(tasks,scheduleViewerTasks_canvas)
 
 # BEGINNING OF ACTUALLY RUNNING THE PROGRAM
 # dynamic Tasks     time to do | priority | amount | color | name
 # static Tasks      start | end | Days of week | color | name
-'''
-# Static task ui variable getters
-
-static_Start_Entries = []
-static_End_Entries = []
-static_DaysOfWeek_Entries = []
-static_Color_Entries = []
-static_Name_Entries = []
-
-# dynamic task ui variable getters
-
-dynamic_ToDo_Entries = []
-dynamic_Priority_Entries = []
-dynamic_Amount_Entries = []
-dynamic_Color_Entries = []
-dynamic_Name_Entries = []
-
-# sleep entries
+# sleep entries     start | end
 
 sleepEntry = [None,None]
 '''
 # above is what should be in Entries, this is for UI exclusively, it just saves references
-entries = [[[],[],[],[],[]],[[],[],[],[],[]]]
+entries = [[[],[],[],[],[]],[[],[],[],[],[]]] # this is just for storage, its not used, as long as the entry exists somewhere, python won't delete it allow modification of variables via entries (the yellow boxs)
 from calculate_function import *
-calculate_refreshTaskRendering_COMBINED(root,tasks, dynamicTasks, staticTasks, sleepTime,scheduleViewerTasks_canvas)
+calculate_refreshTaskRendering_COMBINED(root,tasks, dynamicTasks, staticTasks, sleepTime,scheduleViewerTasks_canvas) 
 refreshStaticAndDynamicTaskRendering(dynamicTasks,staticTasks,scheduleMakerTasks_canvas,entries)
 root.mainloop()
 
