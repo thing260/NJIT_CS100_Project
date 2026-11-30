@@ -9,9 +9,13 @@ MAIN FEATURES:
   Automatic make a schedule based on given variables
   add tasks via UI
 
-WHO DID WHAT:
+WHO DID WHAT: 
+Matt - ALL UI elements and making sure tasks were rendered.
+Adam - Calculate function which validified data and turned it into a list of tasks to be rendered.
+Thanh - Load and Save functions which put data into variables (or overwrote the file if it was invalid)
 
 TESTCASES:
+schedule_data1 - regular test
 
 AI USE STATEMENT:
 
