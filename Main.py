@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import colorchooser
 def stringToDaysOfWeek(str):
+    ''' This is for loadFile(), it takes a string ,and turns it to a list of bools'''
     bools = [False, False, False, False, False, False, False]
     if len(str) == 7:
         index = 0
@@ -10,6 +11,7 @@ def stringToDaysOfWeek(str):
             index += 1
     return bools
 def daysOfWeekToString(daysOfWeek):
+    '''This is for saveFile(), it takes a list of bools, and turns it to a string'''
     if (len(daysOfWeek) != 7):
         return "0000000"
     str = ""
@@ -111,7 +113,7 @@ def loadFile():
         return ([],[],["",""])
     else:
         return (dynamicTasks, staticTasks, sleepVar)
-    # colors
+# colors, makes it more readable
 blue = "#1E90FF"
 red =  "#ed5949"
 yellow = "#ede449"
@@ -121,12 +123,12 @@ liminal = "#cad1bc"
 purple = "#7201eb"
 
 
-# load in shit:
+# load in stuff:
 dynamicTasks,staticTasks,sleepTime = loadFile()
 tasks = []
 
-# UI BEING DECLARED, MOST OF IT WILL BE CHANGED BY FUNCTIONS/COMMANDS
-# configs and shit
+# UI BEING DECLARED AS WELL AS THEIR FUNCTIONS THAT THEY TRIGGER
+# configs for main window
 root = tk.Tk()
 root.title("Dynamic Scheduler")
 root.configure(background="#b3008a") # for debugging purposes ,if you seem purple, it means something is not being render one top of what should be rendered
@@ -136,6 +138,7 @@ root.resizable(False, False)
 # second page, this is out of order due to the way the pages are rendered
 scheduleMaker_Frame = tk.Frame()
 
+# buttons on top
 goToSchedule_Button = tk.Button(scheduleMaker_Frame, text="Go to Schedule", bg=red,command=lambda: goToScheduleViewer())
 goToSchedule_Button.place(x=50, y=50, height=150, width=300)
 calculate_Button = tk.Button(scheduleMaker_Frame, text="Calculate",   bg=red,command=lambda : calculate_refreshTaskRendering_COMBINED(root,tasks,dynamicTasks,staticTasks,sleepTime,scheduleViewerTasks_canvas))
@@ -143,40 +146,33 @@ calculate_Button.place(x=350, y=50, height=150, width=300)
 exit_button2 = tk.Button(scheduleMaker_Frame, text="Exit/Save", bg=red,command= lambda : quitAndSave(dynamicTasks,staticTasks,sleepTime))
 exit_button2.place(x=650, y=50,height=150, width=300)
 
+# where you add the tasks
 holderLabel_Label = tk.Label(scheduleMaker_Frame,borderwidth=2, relief="groove")
 holderLabel_Label.place(x=50, y=225, height=200, width=900)
 addDynamicTask_Button = (tk.Button(scheduleMaker_Frame, text="Add \ndynamic task", bg=red, command= lambda : addNewDynamicTaskToList(dynamicTasks,staticTasks,scheduleMakerTasks_canvas,entries)))
 addDynamicTask_Button.place(x=75, y=250, height=150,width=150)
 addStaticTask_Button = tk.Button(scheduleMaker_Frame, text="Add \nstatic task", bg=red, command= lambda : addNewStaticTaskToList(dynamicTasks,staticTasks,scheduleMakerTasks_canvas,entries))
 addStaticTask_Button.place(x=225,y=250,height=150,width=150)
+
+# sleep
 sleepLabelTask_Label = tk.Label(scheduleMaker_Frame,relief="groove",text="Enter Sleep")
 sleepLabelTask_Label.place(x=400,y=250,height=50,width=500)
 sleepWaking_Label = tk.Label(scheduleMaker_Frame, relief="groove", text="Wake Up time")
 sleepWaking_Label.place(x=400, y=300, height=50, width=250)
 sleepWaking_Label = tk.Label(scheduleMaker_Frame, relief="groove", text="BedTime")
 sleepWaking_Label.place(x=650, y=300, height=50, width=250)
-
-# sleep
 wakingTime = tk.StringVar(value=sleepTime[0])
 sleepWaking_Entry = tk.Entry(scheduleMaker_Frame,bg=yellow,textvariable=wakingTime,relief="groove")
 wakingTime.trace_add("write",lambda *args, v=wakingTime: sleepTime.__setitem__(0, v.get())) # Make entry actually modify the value
 sleepWaking_Entry.place(x=400,y=350,height=50,width=250)
-
 sleepingTime = tk.StringVar(value=sleepTime[1])
 sleepSleeping_Entry = tk.Entry(scheduleMaker_Frame,bg=yellow,textvariable=sleepingTime, relief="groove")
 sleepingTime.trace_add("write",lambda *args, v=sleepingTime: sleepTime.__setitem__(1, v.get()))
 sleepSleeping_Entry.place(x=650, y=350, height=50, width=250)
 
-
-
-
-
-
-
-
-
+# making task box, Canvas is nesscary, other parts might not be
 WidthOfBox = 900
-# Making Base Viewer, this will be update by a function on launch
+# Making Base Viewer, this will be update by a function on launch 
 # actually making canvas
 scheduleMakerTasks_canvas = (tk.Canvas(scheduleMaker_Frame,bg=blue))
 scheduleMakerTasks_canvas.place(x=50,y=425,height=700,width=WidthOfBox)
@@ -188,15 +184,12 @@ scheduleMakerTasks_canvas.configure(scrollregion=(0, 0, WidthOfBox, 1200))
 scheduleMakerTasks_scrollbar = tk.Scrollbar(scheduleMaker_Frame, orient="vertical", command=scheduleMakerTasks_canvas.yview)
 scheduleMakerTasks_scrollbar.place(x=50, y=425, height=700)
 scheduleMakerTasks_canvas.configure(yscrollcommand=scheduleMakerTasks_scrollbar.set)
-
 scheduleMaker_Frame.place(x=0, y=0, height=1150, width=1000)
 
-
-
-
-# first page
+# first page (as in what you see on running the program at the start)
 scheduleViewer_Frame = tk.Frame()
 
+# buttons at top
 goToScheduleMaker_Button = tk.Button(scheduleViewer_Frame,text="Go to Schedule Maker",bg=red,command= lambda : goToScheduleMaker())
 goToScheduleMaker_Button.place(x=50,  y=50, height=150,width=300)
 schedule_Label = tk.Label(scheduleViewer_Frame,borderwidth=2, relief="groove",           text="Your Schedule")
@@ -204,6 +197,7 @@ schedule_Label.place(x=350, y=50, height=150,width=300)
 exit_Button = tk.Button(scheduleViewer_Frame,             text="Exit/Save",           bg=red,command= lambda : quitAndSave(dynamicTasks,staticTasks,sleepTime))
 exit_Button.place(x=650, y=50, height=150,width=300)
 
+# task viewer
 WidthOfBox = 900
 height = (60 * 24 * 3) + 200
 # Making Base Viewer, this will be update by a function on launch
@@ -218,13 +212,9 @@ scheduleViewerTasks_canvas.configure(scrollregion=(0, 0, WidthOfBox, height))
 scheduleViewerTasks_scrollbar = tk.Scrollbar(scheduleViewer_Frame, orient="vertical",command=scheduleViewerTasks_canvas.yview)
 scheduleViewerTasks_scrollbar.place(x=50, y=200, height=900)
 scheduleViewerTasks_canvas.configure(yscrollcommand=scheduleViewerTasks_scrollbar.set)
-
 scheduleViewer_Frame.place(x=0,y=0,height=height,width=1000)
 
-
-# Canvas.create_line(x1, y1, x2, y2) For later
-
-# DONE DECLARING UI
+# DONE DECLARING (static) UI
 
 # button Commands
 def goToScheduleMaker():
