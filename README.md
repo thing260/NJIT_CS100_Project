@@ -34,7 +34,7 @@ loadFile() reads schedule_data.txt be default, just rename the file names to sch
 
 
 AI USE STATEMENT:
-AI was used for understanding libraries and concepts, some portions of code that were especially tricky, and understanding code and enhancing code that was written. It was used for nothing else.
+AI was used for understanding libraries and concepts, some portions of code that were especially tricky, and understanding code and enhancing code that was written. Most of the program was already planned out before AI was used in such a way (execept the understanding the libraries), so it did not hurt out problem solving too much except when we needed to know exactly what are code did.
 
 
 
